@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crime Analysis | Jamaican Crime Initiative</title>
+<meta name="description" content="Crime Analysis — investigate, analyse and prevent. Jamaican parish crime statistics report, 2019–2021.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--red:#e21d2b;--red2:#a80e19;--ink:#111318;--muted:#687080;--paper:#f4f5f7;--line:#e4e6eb;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}
+a{color:inherit}.topbar{background:#090a0d;color:#fff;position:sticky;top:0;z-index:20;border-bottom:2px solid var(--red)}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 22px;gap:18px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:.06em}.brand img{width:45px;height:38px;object-fit:cover;border-radius:5px}.brand span{font-family:'Barlow Condensed';font-size:25px}.navlinks{display:flex;gap:20px;flex-wrap:wrap}.navlinks a{text-decoration:none;color:#d9dbe0;font-size:12px;font-weight:700}.navlinks a:hover{color:#ff4652}
+.hero{background:linear-gradient(90deg,rgba(6,7,10,.96),rgba(6,7,10,.76)),url('assets/crime-analysis-logo.jpeg') center 42%/cover;color:white}
+.hero-inner{max-width:1180px;margin:auto;padding:70px 22px 66px}.eyebrow{color:#ff4652;font-size:11px;letter-spacing:.22em;font-weight:800;text-transform:uppercase}.hero h1{font:800 clamp(48px,8vw,92px)/.9 'Barlow Condensed';margin:15px 0;text-transform:uppercase;letter-spacing:.01em}.hero h1 span{color:var(--red)}.hero p{max-width:640px;color:#d3d5da;line-height:1.75;font-size:15px}.btn{display:inline-block;background:var(--red);color:white;padding:13px 19px;border-radius:5px;text-decoration:none;font-size:12px;font-weight:800;margin-top:12px}.btn.secondary{background:transparent;border:1px solid #858995;margin-left:8px}
+.container{max-width:1180px;margin:auto;padding:34px 22px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:19px}.section-head h2{font:700 35px 'Barlow Condensed';text-transform:uppercase;margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.stat,.panel,.table-wrap,.info{background:white;border:1px solid var(--line);border-radius:10px;box-shadow:0 5px 18px rgba(15,20,30,.035)}.stat{padding:19px}.stat .label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.07em}.stat strong{display:block;font:700 34px 'Barlow Condensed';margin:8px 0 3px}.stat small{color:var(--muted);font-size:11px}.redline{height:3px;background:var(--red);width:34px;margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{padding:19px;min-width:0}.panel h3{font:700 23px 'Barlow Condensed';text-transform:uppercase;margin:0 0 5px}.panel p{font-size:12px;color:var(--muted);margin:0 0 15px}.chartbox{height:285px;position:relative}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.filters input,.filters select{border:1px solid #d9dce3;background:white;border-radius:6px;padding:11px 12px;font:inherit;font-size:12px;min-width:180px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:1050px;font-size:12px}th{background:#17191f;color:white;text-align:left;padding:13px 11px;white-space:nowrap}td{padding:12px 11px;border-bottom:1px solid var(--line);white-space:nowrap}tr:hover td{background:#fff7f7}.money{font-variant-numeric:tabular-nums}.tag{background:#fff0f1;color:#b10d1b;border-radius:20px;padding:5px 8px;font-weight:700;font-size:10px}
+.notice{border-left:4px solid #e2a500;background:#fff9e8;padding:14px 16px;border-radius:5px;color:#59430b;font-size:12px;line-height:1.6;margin-top:16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.info{padding:18px}.info h3{font:700 22px 'Barlow Condensed';margin:0 0 8px}.info p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
+footer{background:#090a0d;color:#d2d4da;margin-top:30px}.foot{max-width:1180px;margin:auto;padding:30px 22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{font:700 26px 'Barlow Condensed';color:white}.foot small{color:#9da2ad;line-height:1.7}
+@media(max-width:800px){.nav{align-items:flex-start;flex-direction:column}.navlinks{gap:12px}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.hero-inner{padding-top:52px}}
+@media(max-width:430px){.stats{grid-template-columns:1fr 1fr}.stat{padding:14px}.stat strong{font-size:28px}.hero h1{font-size:54px}.navlinks a{font-size:11px}}
+</style></head>
+<body>
+<header class="topbar"><nav class="nav">
+<a class="brand" href="#home"><img src="assets/crime-analysis-logo.jpeg" alt="Crime Analysis logo"><span>CRIME ANALYSIS</span></a>
+<div class="navlinks"><a href="#home">HOME</a><a href="#dashboard">DASHBOARD</a><a href="#parishes">PARISH DATA</a><a href="#prevention">PREVENTION</a><a href="#contacts">CONTACTS</a><a href="#about">ABOUT</a></div>
+</nav></header>
+<section class="hero" id="home"><div class="hero-inner">
+<div class="eyebrow">Jamaican Crime Initiative · 2019–2021 Report</div>
+<h1>Investigate.<br><span>Analyse.</span> Prevent.</h1>
+<p>Crime Analysis presents the crime information supplied for selected major crime areas across Jamaica's 14 parishes. Explore the figures, compare parish reports and learn how communities can support crime prevention.</p>
+<a class="btn" href="#dashboard">EXPLORE THE DATA</a><a class="btn secondary" href="#prevention">HOW TO HELP</a>
+</div></section>
+<main>
+<section class="container" id="dashboard">
+<div class="section-head"><div><div class="redline"></div><h2>National overview</h2><p>Summary calculated from the 42 major crime-area records supplied in the report.</p></div></div>
+<div class="stats">
+<div class="stat"><div class="label">Crimes committed</div><strong id="totalCrimes">—</strong><small>Sum of reported area figures</small></div>
+<div class="stat"><div class="label">Fatalities</div><strong id="totalFatalities">—</strong><small>As recorded in the supplied report</small></div>
+<div class="stat"><div class="label">Crimes solved</div><strong id="totalSolved">—</strong><small>Sum of reported area figures</small></div>
+<div class="stat"><div class="label">Unsolved crimes</div><strong id="totalUnsolved">—</strong><small>Includes any values needing verification</small></div>
+</div>
+<div class="grid2" style="margin-top:17px">
+<div class="panel"><h3>Crimes by parish</h3><p>Total crimes committed across the three listed areas in each parish.</p><div class="chartbox"><canvas id="parishChart"></canvas></div></div>
+<div class="panel"><h3>Major crime types</h3><p>Number of areas listing each crime type as their major crime.</p><div class="chartbox"><canvas id="typeChart"></canvas></div></div>
+</div>
+<div class="grid2" style="margin-top:16px">
+<div class="panel"><h3>Crimes solved vs. unsolved</h3><p>Totals from the supplied solved and unsolved columns.</p><div class="chartbox"><canvas id="solvedChart"></canvas></div></div>
+<div class="panel"><h3>Peace initiative spending</h3><p>Reported money already spent by major crime area (JMD).</p><div class="chartbox"><canvas id="spendingChart"></canvas></div></div>
+</div>
+<div class="notice"><strong>Data note:</strong> These totals are calculated directly from the supplied PDF, not independently verified official national statistics. The source includes unusually high fatality values and a negative unsolved-crime value. Check these entries against your original spreadsheet before submitting.</div>
+</section>
+<section class="container" id="parishes">
+<div class="section-head"><div><div class="redline"></div><h2>Parish crime records</h2><p>Search and filter all 42 major crime-area records.</p></div></div>
+<div class="filters"><input id="search" type="search" placeholder="Search parish or area..."><select id="parishFilter"><option value="">All parishes</option></select><select id="typeFilter"><option value="">All crime types</option></select></div>
+<div class="table-wrap"><table><thead><tr><th>Parish</th><th>Major crime area</th><th>Crimes committed</th><th>Fatalities</th><th>Crimes solved</th><th>Money spent (JMD)</th><th>Major crime type</th><th>Average / combined figure*</th><th>Smallest</th><th>Highest</th><th>Additional funding (JMD)</th><th>Unsolved</th></tr></thead><tbody id="dataRows"></tbody></table></div>
+<p style="font-size:11px;color:#747b89;line-height:1.6">*The source column is labelled “Average Number of Crimes committed and Fatalities”; the figures are reproduced as provided and have not been recalculated.</p>
+</section>
+<section class="container" id="prevention">
+<div class="section-head"><div><div class="redline"></div><h2>Help prevent crime</h2><p>Practical ways individuals and communities can support safer neighbourhoods.</p></div></div>
+<div class="cards">
+<div class="info"><h3>Report concerns safely</h3><p>Share information about crime or immediate safety concerns with the appropriate Jamaican authorities. Do not put yourself at risk or confront suspected offenders.</p></div>
+<div class="info"><h3>Support your community</h3><p>Encourage positive youth activities, community meetings and local programmes that build trust, opportunity and cooperation.</p></div>
+<div class="info"><h3>Promote awareness</h3><p>Share verified safety information and encourage respectful communication. Avoid spreading rumours or identifying people without reliable evidence.</p></div>
+</div>
+</section>
+
+<section class="container" id="contacts">
+<div class="section-head"><div><div class="redline"></div><h2>Parish contact directory</h2><p>Illustrative entries showing how parish contact details can appear on the website.</p></div></div>
+<div class="notice"><strong>Fictional sample information:</strong> The names, telephone numbers and email addresses below are placeholders created to demonstrate the website layout. They are not real mayors, parish offices or contact details. Replace them with verified information before publishing or submitting the SBA.</div>
+<div class="cards" style="margin-top:14px">
+<div class="info"><h3>Clarendon — Sample Office</h3><p>Representative: Sample Parish Representative<br>Telephone: 000-000-0000<br>Email: clarendon@example.invalid</p></div>
+<div class="info"><h3>Hanover — Sample Office</h3><p>Representative: Sample Parish Representative<br>Telephone: 000-000-0000<br>Email: hanover@example.invalid</p></div>
+<div class="info"><h3>Kingston — Sample Office</h3><p>Representative: Sample Parish Representative<br>Telephone: 000-000-0000<br>Email: kingston@example.invalid</p></div>
+<div class="info"><h3>Manchester — Sample Office</h3><p>Representative: Sample Parish Representative<br>Telephone: 000-000-0000<br>Email: manchester@example.invalid</p></div>
+<div class="info"><h3>Portland — Sample Office</h3><p>Representative: Sample Parish Representative<br>Telephone: 000-000-0000<br>Email: portland@example.invalid</p></div>
+<div class="info"><h3>St. Andrew — Sample Office</h3><p>Representative: Sample Parish Representative<br>Telephone: 000-000-0000<br>Email: standrew@example.invalid</p></div>
+<div class="info"><h3>St. Ann — Sample Office</h3><p>Representative: Sample Parish Representative<br>Telephone: 000-000-0000<br>Email: stann@example.invalid</p></div>
+<div class="info"><h3>St. Catherine — Sample Office</h3><p>Representative: Sample Parish Representative<br>Telephone: 000-000-0000<br>Email: stcatherine@example.invalid</p></div>
+<div class="info"><h3>St. Elizabeth — Sample Office</h3><p>Representative: Sample Parish Representative<br>Telephone: 000-000-0000<br>Email: stelizabeth@example.invalid</p></div>
+<div class="info"><h3>St. Mary — Sample Office</h3><p>Representative: Sample Parish Representative<br>Telephone: 000-000-0000<br>Email: stmary@example.invalid</p></div>
+<div class="info"><h3>St. Thomas — Sample Office</h3><p>Representative: Sample Parish Representative<br>Telephone: 000-000-0000<br>Email: stthomas@example.invalid</p></div>
+<div class="info"><h3>St. James — Sample Office</h3><p>Representative: Sample Parish Representative<br>Telephone: 000-000-0000<br>Email: stjames@example.invalid</p></div>
+<div class="info"><h3>Trelawny — Sample Office</h3><p>Representative: Sample Parish Representative<br>Telephone: 000-000-0000<br>Email: trelawny@example.invalid</p></div>
+<div class="info"><h3>Westmoreland — Sample Office</h3><p>Representative: Sample Parish Representative<br>Telephone: 000-000-0000<br>Email: westmoreland@example.invalid</p></div>
+</div>
+</section>
+
+<section class="container" id="about">
+<div class="section-head"><div><div class="redline"></div><h2>About Crime Analysis</h2></div></div>
+<div class="panel"><h3>Our purpose</h3><p style="font-size:13px;line-height:1.8;color:#515968">Crime Analysis is a Jamaican Crime Initiative project created to present crime information in an accessible format, examine patterns across selected major crime areas and encourage public awareness and prevention. The website is based on the 2019–2021 report supplied for this school project.</p><h3 style="margin-top:20px">Report coverage</h3><p style="font-size:13px;line-height:1.8;color:#515968">The supplied report lists three major crime areas for each of Jamaica's 14 parishes. Figures are displayed as entered in the source document. No independent verification or correction has been applied.</p></div>
+</section>
+</main>
+<footer><div class="foot"><div><strong>CRIME ANALYSIS</strong><br><small>INVESTIGATE · ANALYSE · PREVENT<br>Jamaican Crime Initiative</small></div><small>School project website · Crime statistics report 2019–2021<br>Figures reproduced from the supplied source document.</small></div></footer>
+<script>
+let records=[];
+const fmt=n=>Number(n).toLocaleString('en-JM',{maximumFractionDigits:2});
+const money=n=>'J$'+Number(n).toLocaleString('en-JM',{minimumFractionDigits:2,maximumFractionDigits:2});
+function sum(k){return records.reduce((a,r)=>a+Number(r[k]||0),0)}
+function aggregate(key){const m={};records.forEach(r=>m[r[key]]=(m[r[key]]||0)+1);return m}
+function draw(){
+ document.getElementById('totalCrimes').textContent=fmt(sum('crimes'));
+ document.getElementById('totalFatalities').textContent=fmt(sum('fatalities'));
+ document.getElementById('totalSolved').textContent=fmt(sum('solved'));
+ document.getElementById('totalUnsolved').textContent=fmt(sum('unsolved'));
+ const parishes=[...new Set(records.map(r=>r.parish))];
+ const pvals=parishes.map(p=>records.filter(r=>r.parish===p).reduce((a,r)=>a+r.crimes,0));
+ new Chart(document.getElementById('parishChart'),{type:'bar',data:{labels:parishes,datasets:[{label:'Crimes',data:pvals,backgroundColor:'#d91e2b',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{maxRotation:55,minRotation:35,font:{size:9}}},y:{beginAtZero:true}}}});
+ const types=aggregate('crimeType');
+ new Chart(document.getElementById('typeChart'),{type:'doughnut',data:{labels:Object.keys(types),datasets:[{data:Object.values(types),backgroundColor:['#d91e2b','#252832','#777e8d','#c8ccd4','#e6a4aa']}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+ new Chart(document.getElementById('solvedChart'),{type:'bar',data:{labels:['Solved','Unsolved'],datasets:[{data:[sum('solved'),sum('unsolved')],backgroundColor:['#242832','#d91e2b'],borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}});
+ const top=[...records].sort((a,b)=>b.spent-a.spent).slice(0,8);
+ new Chart(document.getElementById('spendingChart'),{type:'bar',data:{labels:top.map(r=>r.area),datasets:[{label:'JMD spent',data:top.map(r=>r.spent),backgroundColor:'#d91e2b',borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{callback:v=>'J$'+Number(v).toLocaleString()}}}}});
+ parishes.forEach(p=>document.getElementById('parishFilter').add(new Option(p,p)));
+ [...new Set(records.map(r=>r.crimeType))].sort().forEach(t=>document.getElementById('typeFilter').add(new Option(t,t)));
+ renderRows();
+}
+function renderRows(){
+ const q=document.getElementById('search').value.toLowerCase(),p=document.getElementById('parishFilter').value,t=document.getElementById('typeFilter').value;
+ const filtered=records.filter(r=>(!p||r.parish===p)&&(!t||r.crimeType===t)&&(`${r.parish} ${r.area}`.toLowerCase().includes(q)));
+ document.getElementById('dataRows').innerHTML=filtered.map(r=>`<tr><td>${r.parish}</td><td><b>${r.area}</b></td><td>${fmt(r.crimes)}</td><td>${fmt(r.fatalities)}</td><td>${fmt(r.solved)}</td><td class="money">${money(r.spent)}</td><td><span class="tag">${r.crimeType}</span></td><td>${fmt(r.reportedCombined)}</td><td>${fmt(r.smallest)}</td><td>${fmt(r.highest)}</td><td class="money">${money(r.additionalFunding)}</td><td>${fmt(r.unsolved)}</td></tr>`).join('')||'<tr><td colspan="12">No matching records.</td></tr>';
+}
+['search','parishFilter','typeFilter'].forEach(id=>document.getElementById(id).addEventListener(id==='search'?'input':'change',renderRows));
+fetch('data.json').then(r=>r.json()).then(d=>{records=d;draw()}).catch(()=>{document.getElementById('dataRows').innerHTML='<tr><td colspan="12">Could not load data.json. Run this website using a local web server or publish the complete folder.</td></tr>'});
+</script></body></html>
